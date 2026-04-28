@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: What is exploration? | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --accent: #2c6e5c;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body { font-family: 'Inter', sans-serif; background: #eef2f9; height: 100vh; overflow: hidden; font-size: 0.8rem; color: #1e2f3c; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 55%; background: #fff; overflow-y: auto; padding: 1.6rem 1.8rem; border-right: 1px solid var(--border-light); }
+        .quiz-section { width: 45%; background: #f8fafd; overflow-y: auto; padding: 1.6rem 1.5rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; color: #1f3b4c; margin-bottom: 0.4rem; text-align: center; }
+        .centered-bold { text-align: center; font-weight: 700; margin: 0.5rem 0; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 0.5rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.65rem; font-weight: 500; color: #2c5a6e; }
+        p { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.65; margin-bottom: 0.9rem; text-align: justify; }
+        
+        .quiz-card { background: var(--quiz-bg); border-radius: 22px; margin-bottom: 24px; padding: 1.1rem 1.3rem; box-shadow: var(--card-shadow); border: 1px solid #eef2f8; }
+        .section-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.8rem; color: #1f3e48; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .mc-option { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+        .mc-option label { display: flex; align-items: center; gap: 8px; cursor: pointer; background: #f8fafc; padding: 6px 12px; border-radius: 40px; transition: 0.1s; font-size: 0.73rem; border: 1px solid #e9edf2; }
+        .mc-option input { margin: 0; accent-color: var(--accent); }
+        
+        .people-match-item { display: flex; align-items: flex-start; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+        .people-statement { flex: 3; font-size: 0.75rem; background: #faf9fe; padding: 6px 12px; border-radius: 18px; line-height: 1.4; }
+        .people-select { width: 180px; padding: 6px 8px; border-radius: 40px; border: 1px solid #cbd5e1; background: white; font-size: 0.7rem; font-weight: 500; cursor: pointer; }
+        
+        .summary-input { display: inline-block; width: 130px; margin: 0 5px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 5px 8px; font-size: 0.7rem; border-radius: 40px; border: 1.5px solid #d0dae5; text-align: center; background: white; font-weight: 500; }
+        
+        .btn-submit { background: #2c6e5c; color: white; border: none; padding: 10px 18px; border-radius: 44px; font-weight: 700; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; }
+        .btn-submit:hover { background: #1e5a48; transform: scale(0.98); }
+        .score-area { background: linear-gradient(105deg, #1f3e48, #17323b); border-radius: 40px; padding: 10px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); }
+        .explanation-box { background: #eef2f9; border-radius: 16px; padding: 10px 14px; font-size: 0.7rem; margin-top: 8px; border-left: 4px solid var(--accent); display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        .instruction-text { background: #f0f4fa; padding: 10px; border-radius: 18px; margin-bottom: 14px; font-size: 0.7rem; line-height: 1.4; }
+        .question-block { margin-bottom: 18px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 12px; }
+        .question-text { font-weight: 600; font-size: 0.75rem; margin-bottom: 6px; }
+        
+        @media (max-width: 950px) { body { overflow: auto; height: auto; } .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (no stray bold except the required centered bold phrases) -->
+    <div class="reading-section">
+        <div>
+            <!-- Centered bold READING PASSAGE 3 -->
+            <div class="centered-bold">READING PASSAGE 3</div>
+            <p style="text-align:center; font-size:0.7rem;">You should spend about 20 minutes on Questions 27-40, which are based on Reading Passage 3 below.</p>
+            <!-- Centered bold title -->
+            <h1>What is exploration?</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - IELTS Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> Cambridge 15 Test 1 Passage 3</span>
+            </div>
+        </div>
+        <!-- Passage content with no other bold -->
+        <p>We are all explorers. Our desire to discover, and then share that new-found knowledge, is part of what makes us human -- indeed, this has played an important part in our success as a species. Long before the first caveman slumped down beside the fire and grunted news that there were plenty of wildebeest over yonder, our ancestors had learnt the value of sending out scouts to investigate the unknown. This questing nature of ours undoubtedly helped our species spread around the globe, just as it nowadays no doubt helps the last nomadic Penan maintain their existence in the depleted forests of Borneo, and a visitor negotiate the subways of New York.</p>
+        <p>Over the years, we've come to think of explorers as a peculiar breed -- different from the rest of us, different from those of us who are merely 'well travelled', even; and perhaps there is a type of person more suited to seeking out the new, a type of caveman more inclined to risk venturing out. That, however, doesn't take away from the fact that we all have this enquiring instinct, even today; and that in all sorts of professions -- whether artist, marine biologist or astronomer -- borders of the unknown are being tested each day.</p>
+        <p>Thomas Hardy set some of his novels in Egdon Heath, a fictional area of uncultivated land, and used the landscape to suggest the desires and fears of his characters. He is delving into matters we all recognise because they are common to humanity. This is surely an act of exploration, and into a world as remote as the author chooses. Explorer and travel writer Peter Fleming talks of the moment when the explorer returns to the existence he has left behind with his loved ones. The traveller 'who has for weeks or months seen himself only as a puny and irrelevant alien crawling laboriously over a country in which he has no roots and no background, suddenly encounters his other self, a relatively solid figure, with a place in the minds of certain people'.</p>
+        <p>In this book about the exploration of the earth's surface, I have confined myself to those whose travels were real and who also aimed at more than personal discovery. But that still left me with another problem: the word 'explorer' has become associated with a past era. We think back to a golden age, as if exploration peaked somehow in the 19th century -- as if the process of discovery is now on the decline, though the truth is that we have named only one and a half million of this planet's species, and there may be more than 10 million -- and that's not including bacteria. We have studied only 5 per cent of the species we know. We have scarcely mapped the ocean floors, and know even less about ourselves; we fully understand the workings of only 10 per cent of our brains.</p>
+        <p>Here is how some of today's 'explorers' define the word. Ran Fiennes, dubbed the 'greatest living explorer', said, 'An explorer is someone who has done something that no human has done before -- and also done something scientifically useful.' Chris Bonington, a leading mountaineer, felt exploration was to be found in the act of physically touching the unknown: 'You have to have gone somewhere new.' Then Robin Hanbury-Tenison, a campaigner on behalf of remote so-called 'tribal' peoples, said, 'A traveller simply records information about some far-off world, and reports back; but an explorer changes the world.' Wilfred Thesiger, who crossed Arabia's Empty Quarter in 1946, and belongs to an era of unmechanised travel now lost to the rest of us, told me, 'If I'd gone across by camel when I could have gone by car, it would have been a stunt.' To him, exploration meant bringing back information from a remote place regardless of any great self-discovery.</p>
+        <p>Each definition is slightly different -- and tends to reflect the field of endeavour of each pioneer. It was the same whoever I asked: the prominent historian would say exploration was a thing of the past, the cutting-edge scientist would say it was of the present. And so on. They each set their own particular criteria; the common factor in their approach being that they all had, unlike many of us who simply enjoy travel or discovering new things, both a very definite objective from the outset and also a desire to record their findings.</p>
+        <p>I'd best declare my own bias. As a writer, I'm interested in the exploration of ideas. I've done a great many expeditions and each one was unique. I've lived for months alone with isolated groups of people all around the world, even two 'uncontacted tribes'. But none of these things is of the slightest interest to anyone unless, through my books, I've found a new slant, explored a new idea. Why? Because the world has moved on. The time has long passed for the great continental voyages -- another walk to the poles, another crossing of the Empty Quarter. We know how the land surface of our planet lies; exploration of it is now down to the details -- the habits of microbes, say, or the grazing behaviour of buffalo. Aside from the deep sea and deep underground, it's the era of specialists. However, this is to disregard the role the human mind has in conveying remote places; and this is what interests me: how a fresh interpretation, even of a well-travelled route, can give its readers new insights.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- Questions 27–32 Multiple Choice -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 27–32 (Multiple choice)</div>
+                <div class="instruction-text">
+                    Choose the correct letter, <strong>A, B, C or D</strong>.<br>
+                    Write the correct letter in boxes <strong>27–32</strong>.
+                </div>
+                <!-- q27 -->
+                <div class="question-block" id="q27-block">
+                    <div class="question-text"><strong>27.</strong> The writer refers to visitors to New York to illustrate the point that</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q27" value="A"> A. exploration is an intrinsic element of being human.</label>
+                        <label><input type="radio" name="q27" value="B"> B. most people are enthusiastic about exploring.</label>
+                        <label><input type="radio" name="q27" value="C"> C. exploration can lead to surprising results.</label>
+                        <label><input type="radio" name="q27" value="D"> D. most people find exploration daunting.</label>
+                    </div>
+                    <div id="exp-27" class="explanation-box"></div>
+                </div>
+                <!-- q28 -->
+                <div class="question-block" id="q28-block">
+                    <div class="question-text"><strong>28.</strong> According to the second paragraph, what is the writer's view of explorers?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q28" value="A"> A. Their discoveries have brought both benefits and disadvantages.</label>
+                        <label><input type="radio" name="q28" value="B"> B. Their main value is in teaching others.</label>
+                        <label><input type="radio" name="q28" value="C"> C. They act on an urge that is common to everyone.</label>
+                        <label><input type="radio" name="q28" value="D"> D. They tend to be more attracted to certain professions than to others.</label>
+                    </div>
+                    <div id="exp-28" class="explanation-box"></div>
+                </div>
+                <!-- q29 -->
+                <div class="question-block" id="q29-block">
+                    <div class="question-text"><strong>29.</strong> The writer refers to a description of Egdon Heath to suggest that</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q29" value="A"> A. Hardy was writing about his own experience of exploration.</label>
+                        <label><input type="radio" name="q29" value="B"> B. Hardy was mistaken about the nature of exploration.</label>
+                        <label><input type="radio" name="q29" value="C"> C. Hardy's aim was to investigate people's emotional states.</label>
+                        <label><input type="radio" name="q29" value="D"> D. Hardy's aim was to show the attraction of isolation.</label>
+                    </div>
+                    <div id="exp-29" class="explanation-box"></div>
+                </div>
+                <!-- q30 -->
+                <div class="question-block" id="q30-block">
+                    <div class="question-text"><strong>30.</strong> In the fourth paragraph, the writer refers to 'a golden age' to suggest that</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q30" value="A"> A. the amount of useful information produced by exploration has decreased.</label>
+                        <label><input type="radio" name="q30" value="B"> B. fewer people are interested in exploring than in the 19th century.</label>
+                        <label><input type="radio" name="q30" value="C"> C. recent developments have made exploration less exciting.</label>
+                        <label><input type="radio" name="q30" value="D"> D. we are wrong to think that exploration is no longer necessary.</label>
+                    </div>
+                    <div id="exp-30" class="explanation-box"></div>
+                </div>
+                <!-- q31 -->
+                <div class="question-block" id="q31-block">
+                    <div class="question-text"><strong>31.</strong> In the sixth paragraph, when discussing the definition of exploration, the writer argues that</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q31" value="A"> A. people tend to relate exploration to their own professional interests.</label>
+                        <label><input type="radio" name="q31" value="B"> B. certain people are likely to misunderstand the nature of exploration.</label>
+                        <label><input type="radio" name="q31" value="C"> C. the generally accepted definition has changed over time.</label>
+                        <label><input type="radio" name="q31" value="D"> D. historians and scientists have more valid definitions than the general public.</label>
+                    </div>
+                    <div id="exp-31" class="explanation-box"></div>
+                </div>
+                <!-- q32 -->
+                <div class="question-block" id="q32-block">
+                    <div class="question-text"><strong>32.</strong> In the last paragraph, the writer explains that he is interested in</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q32" value="A"> A. how someone's personality is reflected in their choice of places to visit.</label>
+                        <label><input type="radio" name="q32" value="B"> B. the human ability to cast new light on places that may be familiar.</label>
+                        <label><input type="radio" name="q32" value="C"> C. how travel writing has evolved to meet changing demands.</label>
+                        <label><input type="radio" name="q32" value="D"> D. the feelings that writers develop about the places that they explore.</label>
+                    </div>
+                    <div id="exp-32" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- Questions 33–37 Matching (dropdown style) -->
+            <div class="quiz-card">
+                <div class="section-title">🔍 Questions 33–37 (Matching explorers)</div>
+                <div class="instruction-text">
+                    Look at the following statements (Questions 33-37) and the list of explorers below.<br>
+                    Match each statement with the correct explorer, <strong>A-E</strong>.<br>
+                    Write the correct letter in boxes <strong>33-37</strong>.<br><br>
+                    <strong>List of Explorers</strong><br>
+                    A. Peter Fleming &nbsp;&nbsp; B. Ran Fiennes &nbsp;&nbsp; C. Chris Bonington<br>
+                    D. Robin Hanbury-Tenison &nbsp;&nbsp; E. Wilfred Thesiger<br>
+                    <em>NB You may use any letter more than once.</em>
+                </div>
+                <div id="matching-container">
+                    <div class="people-match-item">
+                        <div class="people-statement"><strong>33.</strong> He referred to the relevance of the form of transport used.</div>
+                        <select class="people-select" data-q="33" id="match-33">
+                            <option value="">-- Select letter --</option>
+                            <option value="A">A. Peter Fleming</option>
+                            <option value="B">B. Ran Fiennes</option>
+                            <option value="C">C. Chris Bonington</option>
+                            <option value="D">D. Robin Hanbury-Tenison</option>
+                            <option value="E">E. Wilfred Thesiger</option>
+                        </select>
+                    </div>
+                    <div id="exp-33" class="explanation-box"></div>
+                    
+                    <div class="people-match-item">
+                        <div class="people-statement"><strong>34.</strong> He described feelings on coming back home after a long journey.</div>
+                        <select class="people-select" data-q="34" id="match-34">
+                            <option value="">-- Select letter --</option>
+                            <option value="A">A. Peter Fleming</option>
+                            <option value="B">B. Ran Fiennes</option>
+                            <option value="C">C. Chris Bonington</option>
+                            <option value="D">D. Robin Hanbury-Tenison</option>
+                            <option value="E">E. Wilfred Thesiger</option>
+                        </select>
+                    </div>
+                    <div id="exp-34" class="explanation-box"></div>
+                    
+                    <div class="people-match-item">
+                        <div class="people-statement"><strong>35.</strong> He worked for the benefit of specific groups of people.</div>
+                        <select class="people-select" data-q="35" id="match-35">
+                            <option value="">-- Select letter --</option>
+                            <option value="A">A. Peter Fleming</option>
+                            <option value="B">B. Ran Fiennes</option>
+                            <option value="C">C. Chris Bonington</option>
+                            <option value="D">D. Robin Hanbury-Tenison</option>
+                            <option value="E">E. Wilfred Thesiger</option>
+                        </select>
+                    </div>
+                    <div id="exp-35" class="explanation-box"></div>
+                    
+                    <div class="people-match-item">
+                        <div class="people-statement"><strong>36.</strong> He did not consider learning about oneself an essential part of exploration.</div>
+                        <select class="people-select" data-q="36" id="match-36">
+                            <option value="">-- Select letter --</option>
+                            <option value="A">A. Peter Fleming</option>
+                            <option value="B">B. Ran Fiennes</option>
+                            <option value="C">C. Chris Bonington</option>
+                            <option value="D">D. Robin Hanbury-Tenison</option>
+                            <option value="E">E. Wilfred Thesiger</option>
+                        </select>
+                    </div>
+                    <div id="exp-36" class="explanation-box"></div>
+                    
+                    <div class="people-match-item">
+                        <div class="people-statement"><strong>37.</strong> He defined exploration as being both unique and of value to others.</div>
+                        <select class="people-select" data-q="37" id="match-37">
+                            <option value="">-- Select letter --</option>
+                            <option value="A">A. Peter Fleming</option>
+                            <option value="B">B. Ran Fiennes</option>
+                            <option value="C">C. Chris Bonington</option>
+                            <option value="D">D. Robin Hanbury-Tenison</option>
+                            <option value="E">E. Wilfred Thesiger</option>
+                        </select>
+                    </div>
+                    <div id="exp-37" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- Questions 38–40 Summary completion (two words max) -->
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 38–40 (Summary)</div>
+                <div class="instruction-text">
+                    Complete the summary below.<br>
+                    Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.<br>
+                    Write your answers in boxes <strong>38–40</strong>.
+                </div>
+                <div style="font-size:0.73rem; line-height:1.65; background:#fafcff; padding:10px; border-radius:18px;">
+                    <strong>The writer's own bias</strong><br><br>
+                    The writer has experience of a large number of 
+                    <span class="summary-input"><input type="text" id="sum-38" placeholder="38"></span> 
+                    and was the first stranger that certain previously 
+                    <span class="summary-input"><input type="text" id="sum-39" placeholder="39"></span> 
+                    people had encountered. He believes there is no need for further exploration of Earth's 
+                    <span class="summary-input"><input type="text" id="sum-40" placeholder="40"></span>, 
+                    except to answer specific questions such as how buffalo eat.
+                </div>
+                <div id="exp-summary" class="explanation-box"></div>
+            </div>
+
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ANSWER KEY (based on Cambridge IELTS 15 Test 1 Passage 3)
+    const CORRECT = {
+        q27: "A", q28: "C", q29: "C", q30: "D", q31: "A", q32: "B",
+        q33: "E", q34: "A", q35: "D", q36: "E", q37: "B",
+        q38: "expeditions", q39: "uncontacted", q40: "land surface"
+    };
+
+    let submitted = false;
+
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function getMatchValue(qNum) {
+        const sel = document.getElementById(`match-${qNum}`);
+        return sel ? sel.value : "";
+    }
+
+    function collectAnswers() {
+        let ans = {};
+        for (let i = 27; i <= 32; i++) ans[`q${i}`] = getRadioValue(`q${i}`);
+        for (let i = 33; i <= 37; i++) ans[`q${i}`] = getMatchValue(i);
+        ans.q38 = document.getElementById("sum-38")?.value.trim().toLowerCase() || "";
+        ans.q39 = document.getElementById("sum-39")?.value.trim().toLowerCase() || "";
+        ans.q40 = document.getElementById("sum-40")?.value.trim().toLowerCase() || "";
+        return ans;
+    }
+
+    function getExplanation(qNum, userAns, correctAns) {
+        const explanations = {
+            27: "Paragraph 1 explains that our desire to discover is part of being human, and the example of visitors to New York shows how this instinct operates in daily life. Correct: A (exploration is intrinsic).",
+            28: "Paragraph 2: 'we all have this enquiring instinct, even today' – explorers act on an urge common to everyone. Correct: C.",
+            29: "Paragraph 3: Thomas Hardy uses Egdon Heath to 'suggest the desires and fears of his characters' – investigating emotional states. Correct: C.",
+            30: "Paragraph 4: The writer says 'as if exploration peaked ... though the truth is we have named only 1.5 million species' – we are wrong to think it's no longer necessary. Correct: D.",
+            31: "Paragraph 6: 'Each definition tends to reflect the field of endeavour of each pioneer' – people relate exploration to their own professional interests. Correct: A.",
+            32: "Last paragraph: 'how a fresh interpretation, even of a well-travelled route, can give its readers new insights' – the human ability to cast new light on familiar places. Correct: B.",
+            33: "Wilfred Thesiger said 'If I'd gone across by camel when I could have gone by car, it would have been a stunt' – relevance of transport. Letter E.",
+            34: "Peter Fleming described the moment an explorer returns home and 'suddenly encounters his other self' – feelings of coming back. Letter A.",
+            35: "Robin Hanbury-Tenison is 'a campaigner on behalf of remote tribal peoples' – worked for benefit of specific groups. Letter D.",
+            36: "Wilfred Thesiger: 'exploration meant bringing back information ... regardless of any great self-discovery' – not essential to learn about oneself. Letter E.",
+            37: "Ran Fiennes: 'done something that no human has done before – and also something scientifically useful' – unique and of value to others. Letter B.",
+            38: "Last paragraph: 'I've done a great many expeditions' → 'expeditions'.",
+            39: "'even two uncontacted tribes' → 'uncontacted'.",
+            40: "'We know how the land surface of our planet lies; exploration of it is now down to the details' → 'land surface'."
+        };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = (userAns === "") ? "(not answered)" : userAns;
+        return `<strong>${status}</strong><br>Your answer: "${userDisplay}" | Correct: "${correctAns}"<br><br>📖 ${explanations[qNum]}`;
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+
+        for (let i = 27; i <= 32; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+
+        for (let i = 33; i <= 37; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+
+        let summaryHtml = `<strong>📋 Summary answers (38–40)</strong><br>`;
+        let summaryCorrect = 0;
+        for (let i = 38; i <= 40; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            const isOk = (userAns === correct);
+            if (isOk) {
+                totalScore++;
+                summaryCorrect++;
+            }
+            summaryHtml += `<p><strong>${i}.</strong> Your: "${userAns || 'blank'}" → ${isOk ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+        }
+        const summaryDiv = document.getElementById("exp-summary");
+        if (summaryDiv) {
+            summaryDiv.innerHTML = summaryHtml + `<div style="margin-top:8px; background:#e9f0f5; border-radius:12px; padding:6px;">
+                📖 <strong>38. expeditions</strong> (para 7: 'I've done a great many expeditions')<br>
+                📖 <strong>39. uncontacted</strong> (para 7: 'even two uncontacted tribes')<br>
+                📖 <strong>40. land surface</strong> (para 7: 'We know how the land surface of our planet lies')
+            </div>`;
+            summaryDiv.classList.add("show");
+        }
+
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 14`;
+
+        document.querySelectorAll('input[type="radio"], input[type="text"], select, .btn-submit').forEach(el => {
+            if (el.id !== "resetQuizBtn") el.disabled = true;
+        });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        for (let i = 27; i <= 32; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        for (let i = 33; i <= 37; i++) {
+            const sel = document.getElementById(`match-${i}`);
+            if (sel) sel.value = "";
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        document.getElementById("sum-38").value = "";
+        document.getElementById("sum-39").value = "";
+        document.getElementById("sum-40").value = "";
+        const sumExp = document.getElementById("exp-summary");
+        if (sumExp) sumExp.classList.remove("show");
+        
+        document.querySelectorAll('input[type="radio"], input[type="text"], select').forEach(el => el.disabled = false);
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn) submitBtn.disabled = false;
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+    }
+
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
